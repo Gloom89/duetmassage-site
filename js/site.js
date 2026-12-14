@@ -21,7 +21,7 @@ const MASSEUSES = [{
   bust: '3',
   bioPL: 'Masaż relaksacyjny, tantryczny oraz rytuały body-to-body w pełnej dyskrecji.',
   bioEN: 'Relaxation massage, tantric sessions, and body-to-body rituals with complete discretion.',
-  photos: ['lucja-5.jpg', 'lucja-4.jpg', 'lucja-1.jpg', 'lucja-2.jpg', 'lucja-3.jpg']
+  photos: ['lucja-4.jpg', 'lucja-5.jpg', 'lucja-1.jpg', 'lucja-2.jpg', 'lucja-3.jpg']
 }, {
   key: 'alina',
   name: 'Alina',

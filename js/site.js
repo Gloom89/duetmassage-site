@@ -628,13 +628,14 @@ function DuetHeader({
     className: lang === 'en' ? 'on' : ''
   }, "EN")), /*#__PURE__*/React.createElement(IconButton, {
     label: "WhatsApp",
+    ring: "gold",
     href: wa(t.heroWaText),
     target: "_blank",
     rel: "noopener"
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "message-circle",
     size: 18,
-    color: "var(--icon-header)"
+    color: "var(--accent-gold)"
   })), /*#__PURE__*/React.createElement("a", {
     className: "duet-hdr-phone",
     href: TEL,

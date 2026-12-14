@@ -216,6 +216,18 @@ html,body{margin:0}body{background:var(--bg-base);color:var(--text-primary);font
 /* Team: five cards in one row on desktop; an odd last card is centred in the two-column layout */
 @media(min-width:1001px) and (max-width:1279px){.duet-team-name{font-size:24px !important}}
 @media(min-width:561px) and (max-width:1000px){.duet-team-grid>:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 10px)}}
+/* Team cards: Instagram-style photo carousel */
+.duet-card-track{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;cursor:pointer;-webkit-overflow-scrolling:touch}
+.duet-card-track::-webkit-scrollbar{display:none}
+.duet-card-slide{position:relative;flex:0 0 100%;height:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+.duet-card-slide img{-webkit-user-drag:none;user-select:none}
+.duet-card-arrow{position:absolute;top:50%;z-index:2;width:38px;height:38px;margin-top:-19px;display:flex;align-items:center;justify-content:center;padding:0 0 3px;border:0;border-radius:50%;background:rgba(28,24,21,.72);box-shadow:var(--ring-1-gold-strong);color:var(--accent-gold);font:400 28px/1 var(--font-sans);cursor:pointer;opacity:0;transition:opacity .2s}
+.duet-card-arrow.prev{left:10px}.duet-card-arrow.next{right:10px}
+.duet-card:hover .duet-card-arrow,.duet-card-arrow:focus-visible{opacity:1}
+@media (hover:none){.duet-card-arrow{display:none}}
+.duet-card-dots{display:flex;justify-content:center;gap:6px;height:6px}
+.duet-card-dots span{width:6px;height:6px;border-radius:50%;background:var(--gold-20,rgba(214,162,92,.2));transition:background .2s,transform .2s}
+.duet-card-dots span.on{background:var(--accent-gold);transform:scale(1.15)}
 /* Header language switch for phones and tablets */
 .duet-hdr-lang-m{display:none}
 @media(max-width:1000px){

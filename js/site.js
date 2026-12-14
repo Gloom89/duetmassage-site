@@ -1056,40 +1056,105 @@ function Team({
       gap: 20,
       width: '100%'
     }
-  }, MASSEUSES.map(m => /*#__PURE__*/React.createElement("div", {
+  }, MASSEUSES.map(m => /*#__PURE__*/React.createElement(TeamCard, {
     key: m.key,
+    m: m,
+    t: t,
+    onOpen: onOpen
+  })))));
+}
+// One card: photos swipe sideways like an Instagram carousel (arrows on hover with a mouse),
+// a tap on the photo opens the profile at the photo being shown.
+function TeamCard({
+  m,
+  t,
+  onOpen
+}) {
+  const [idx, setIdx] = React.useState(0);
+  const [wide, setWide] = React.useState({});
+  const track = React.useRef(null);
+  const n = m.photos.length;
+  const onScroll = () => {
+    const el = track.current;
+    if (!el || !el.clientWidth) return;
+    const k = Math.round(el.scrollLeft / el.clientWidth);
+    if (k !== idx) setIdx(Math.max(0, Math.min(n - 1, k)));
+  };
+  const go = (k, e) => {
+    if (e) e.stopPropagation();
+    const el = track.current;
+    if (!el) return;
+    el.scrollTo({
+      left: k * el.clientWidth,
+      behavior: 'smooth'
+    });
+  };
+  const open = () => onOpen({
+    ...m,
+    start: idx
+  });
+  return /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       flexDirection: 'column',
-      gap: 14
+      gap: 12
     }
-  }, /*#__PURE__*/React.createElement("button", {
-    onClick: () => onOpen(m),
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "duet-card",
     style: {
       position: 'relative',
-      padding: 0,
-      border: 'none',
-      background: 'transparent',
-      cursor: 'pointer',
       borderRadius: 'var(--radius-xl)',
       overflow: 'hidden',
-      aspectRatio: '3 / 4'
+      aspectRatio: '3 / 4',
+      background: 'var(--bg-ink)'
     }
-  }, /*#__PURE__*/React.createElement("img", {
-    src: IMG + m.photos[0],
-    alt: m.name,
-    loading: "lazy",
-    decoding: "async",
-    style: {
-      display: 'block',
-      width: '100%',
-      height: '100%',
-      objectFit: 'cover'
-    }
-  }), /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "duet-card-track",
+    ref: track,
+    onScroll: onScroll,
+    onClick: open,
+    "aria-label": m.name
+  }, m.photos.map((p, k) => /*#__PURE__*/React.createElement("div", {
+    className: "duet-card-slide",
+    key: p
+  }, wide[k] && /*#__PURE__*/React.createElement("img", {
+    src: IMG + p,
+    alt: "",
+    "aria-hidden": "true",
     style: {
       position: 'absolute',
       inset: 0,
+      width: '100%',
+      height: '100%',
+      objectFit: 'cover',
+      filter: 'blur(18px) brightness(.6)',
+      transform: 'scale(1.15)'
+    }
+  }), /*#__PURE__*/React.createElement("img", {
+    src: IMG + p,
+    alt: k === 0 ? m.name : '',
+    loading: "lazy",
+    decoding: "async",
+    draggable: "false",
+    onLoad: e => {
+      const im = e.currentTarget;
+      if (im.naturalWidth / im.naturalHeight > .85 && !wide[k]) setWide(w => ({
+        ...w,
+        [k]: true
+      }));
+    },
+    style: {
+      position: 'relative',
+      display: 'block',
+      width: '100%',
+      height: '100%',
+      objectFit: wide[k] ? 'contain' : 'cover'
+    }
+  })))), /*#__PURE__*/React.createElement("span", {
+    style: {
+      position: 'absolute',
+      inset: 0,
+      pointerEvents: 'none',
       background: 'linear-gradient(rgba(0,0,0,.15) 0%, rgba(0,0,0,0) 40%, rgba(28,24,21,.85) 100%)'
     }
   }), /*#__PURE__*/React.createElement("span", {
@@ -1097,6 +1162,7 @@ function Team({
       position: 'absolute',
       top: 16,
       left: 16,
+      pointerEvents: 'none',
       display: 'flex',
       alignItems: 'center',
       gap: 8,
@@ -1123,6 +1189,7 @@ function Team({
       left: 20,
       right: 20,
       bottom: 18,
+      pointerEvents: 'none',
       display: 'flex',
       flexDirection: 'column',
       gap: 2,
@@ -1144,9 +1211,23 @@ function Team({
       lineHeight: 'var(--lh-body-s)',
       color: 'var(--text-secondary)'
     }
-  }, t.role))), /*#__PURE__*/React.createElement("button", {
+  }, t.role)), idx > 0 && /*#__PURE__*/React.createElement("button", {
+    className: "duet-card-arrow prev",
+    "aria-label": "prev photo",
+    onClick: e => go(idx - 1, e)
+  }, "\u2039"), idx < n - 1 && /*#__PURE__*/React.createElement("button", {
+    className: "duet-card-arrow next",
+    "aria-label": "next photo",
+    onClick: e => go(idx + 1, e)
+  }, "\u203A")), /*#__PURE__*/React.createElement("div", {
+    className: "duet-card-dots",
+    "aria-hidden": "true"
+  }, m.photos.map((p, k) => /*#__PURE__*/React.createElement("span", {
+    key: p,
+    className: k === idx ? 'on' : ''
+  }))), /*#__PURE__*/React.createElement("button", {
     className: "duet-profile-link",
-    onClick: () => onOpen(m),
+    onClick: open,
     style: {
       display: 'flex',
       alignItems: 'center',
@@ -1162,10 +1243,11 @@ function Team({
     }
   }, t.viewProfile, " ", /*#__PURE__*/React.createElement("span", {
     "aria-hidden": "true"
-  }, "\u2192")))))));
+  }, "\u2192")));
 }
 Object.assign(window, {
-  Team
+  Team,
+  TeamCard
 });
 })();
 // Pricing.jsx
@@ -1746,7 +1828,7 @@ function MasseuseModal({
   const [i, setI] = useState(0);
   const [fit, setFit] = useState('cover');
   useEffect(() => {
-    setI(0);
+    setI(person && person.start ? person.start : 0);
   }, [person]);
   useEffect(() => {
     if (!person) return;

@@ -216,6 +216,12 @@ html,body{margin:0}body{background:var(--bg-base);color:var(--text-primary);font
 /* Team: five cards in one row on desktop; an odd last card is centred in the two-column layout */
 @media(min-width:1001px) and (max-width:1279px){.duet-team-name{font-size:24px !important}}
 @media(min-width:561px) and (max-width:1000px){.duet-team-grid>:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 10px)}}
+/* Profile window: floating close button on phones */
+.duet-modal-close-m{display:none}
+@media(max-width:820px){
+  .duet-modal-close{display:none !important}
+  .duet-modal-close-m{display:flex;position:fixed;top:calc(env(safe-area-inset-top,0px) + 22px);right:22px;z-index:62;width:44px;height:44px;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:rgba(28,24,21,.88);box-shadow:var(--ring-1-gold-strong);cursor:pointer;-webkit-tap-highlight-color:transparent}
+}
 /* Hero booking button */
 .duet-ring{position:relative;display:inline-flex;width:172px;height:172px;border-radius:50%;text-decoration:none;flex:none;-webkit-tap-highlight-color:transparent}
 .duet-ring::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid var(--gold-40);pointer-events:none}

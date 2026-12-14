@@ -1731,6 +1731,34 @@ function MasseuseModal({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [person, onClose]);
+  // Phone back button / back swipe closes the profile instead of leaving the page.
+  const closeRef = React.useRef(onClose);
+  closeRef.current = onClose;
+  useEffect(() => {
+    if (!person) return;
+    let pushed = false;
+    try {
+      history.pushState({
+        duetModal: true
+      }, '');
+      pushed = true;
+    } catch (e) {}
+    const onPop = () => {
+      pushed = false;
+      closeRef.current();
+    };
+    window.addEventListener('popstate', onPop);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      if (pushed) {
+        try {
+          if (history.state && history.state.duetModal) history.back();
+        } catch (e) {}
+      }
+    };
+  }, [person]);
+  // Swipe left / right on the photo.
+  const touch = React.useRef(null);
   if (!person) return null;
   const total = person.photos.length;
   const bio = t.lang === 'pl' ? person.bioPL : person.bioEN;
@@ -1749,7 +1777,18 @@ function MasseuseModal({
       padding: 30,
       overflow: 'auto'
     }
-  }, /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "duet-modal-close-m",
+    onClick: e => {
+      e.stopPropagation();
+      onClose();
+    },
+    "aria-label": t.close
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: "x",
+    size: 22,
+    color: "var(--text-white)"
+  })), /*#__PURE__*/React.createElement("div", {
     className: "duet-modal",
     onClick: e => e.stopPropagation(),
     style: {
@@ -1764,6 +1803,15 @@ function MasseuseModal({
       gap: 30
     }
   }, /*#__PURE__*/React.createElement("div", {
+    onTouchStart: e => {
+      touch.current = e.touches[0].clientX;
+    },
+    onTouchEnd: e => {
+      if (touch.current == null) return;
+      const dx = e.changedTouches[0].clientX - touch.current;
+      touch.current = null;
+      if (Math.abs(dx) > 40) setI(v => dx < 0 ? v === total - 1 ? 0 : v + 1 : v === 0 ? total - 1 : v - 1);
+    },
     style: {
       position: 'relative',
       borderRadius: 'var(--radius-xl)',

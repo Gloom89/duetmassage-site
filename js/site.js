@@ -1582,7 +1582,7 @@ function DuetFooter({
       height: '100%',
       border: 0
     }
-  }), /*#__PURE__*/React.createElement("a", {
+  }), window.DUET_MAP_EMBED === false && /*#__PURE__*/React.createElement("a", {
     href: MAPS_URL,
     target: "_blank",
     rel: "noopener",

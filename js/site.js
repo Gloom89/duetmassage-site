@@ -11,17 +11,19 @@ const SILHOUETTE = 'img/duet-silhouette.png';
 const MAP_ADDRESS = 'ul. Zwycięstwa 28, Gliwice';
 const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(MAP_ADDRESS);
 const MAP_EMBED = 'https://www.google.com/maps?q=' + encodeURIComponent(MAP_ADDRESS) + '&z=16&output=embed';
-const MASSEUSES = [{
-  key: 'lucja',
-  name: 'Łucja',
-  langs: 'PL, EN, DE',
-  age: '24',
-  height: '165 cm',
-  weight: '49 kg',
-  bust: '3',
+const MASSEUSES = [
+// Beata: age, height, weight and bust not supplied yet; empty fields are hidden in the profile.
+{
+  key: 'beata',
+  name: 'Beata',
+  langs: 'PL, EN',
+  age: '',
+  height: '',
+  weight: '',
+  bust: '',
   bioPL: 'Masaż relaksacyjny, tantryczny oraz rytuały body-to-body w pełnej dyskrecji.',
   bioEN: 'Relaxation massage, tantric sessions, and body-to-body rituals with complete discretion.',
-  photos: ['lucja-4.jpg', 'lucja-5.jpg', 'lucja-1.jpg', 'lucja-2.jpg', 'lucja-3.jpg']
+  photos: ['beata-2.jpg', 'beata-1.jpg', 'beata-3.jpg', 'beata-4.jpg', 'beata-5.jpg', 'beata-6.jpg', 'beata-7.jpg']
 }, {
   key: 'alina',
   name: 'Alina',
@@ -44,19 +46,17 @@ const MASSEUSES = [{
   bioPL: 'Masaż relaksacyjny, tantryczny oraz rytuały body-to-body w pełnej dyskrecji.',
   bioEN: 'Relaxation massage, tantric sessions, and body-to-body rituals with complete discretion.',
   photos: ['dagmara-5.jpg', 'dagmara-1.jpg', 'dagmara-2.jpg', 'dagmara-3.jpg', 'dagmara-4.jpg']
-},
-// Beata: age, height, weight and bust not supplied yet; empty fields are hidden in the profile.
-{
-  key: 'beata',
-  name: 'Beata',
-  langs: 'PL, EN',
-  age: '',
-  height: '',
-  weight: '',
-  bust: '',
+}, {
+  key: 'lucja',
+  name: 'Łucja',
+  langs: 'PL, EN, DE',
+  age: '24',
+  height: '165 cm',
+  weight: '49 kg',
+  bust: '3',
   bioPL: 'Masaż relaksacyjny, tantryczny oraz rytuały body-to-body w pełnej dyskrecji.',
   bioEN: 'Relaxation massage, tantric sessions, and body-to-body rituals with complete discretion.',
-  photos: ['beata-2.jpg', 'beata-1.jpg', 'beata-3.jpg', 'beata-4.jpg', 'beata-5.jpg', 'beata-6.jpg', 'beata-7.jpg']
+  photos: ['lucja-4.jpg', 'lucja-5.jpg', 'lucja-1.jpg', 'lucja-2.jpg', 'lucja-3.jpg']
 }, {
   key: 'eliza',
   name: 'Eliza',

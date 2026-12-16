@@ -47,17 +47,6 @@ const MASSEUSES = [
   bioEN: 'Relaxation massage, tantric sessions, and body-to-body rituals with complete discretion.',
   photos: ['dagmara-5.jpg', 'dagmara-1.jpg', 'dagmara-2.jpg', 'dagmara-3.jpg', 'dagmara-4.jpg']
 }, {
-  key: 'lucja',
-  name: 'Łucja',
-  langs: 'PL, EN, DE',
-  age: '24',
-  height: '165 cm',
-  weight: '49 kg',
-  bust: '3',
-  bioPL: 'Masaż relaksacyjny, tantryczny oraz rytuały body-to-body w pełnej dyskrecji.',
-  bioEN: 'Relaxation massage, tantric sessions, and body-to-body rituals with complete discretion.',
-  photos: ['lucja-4.jpg', 'lucja-5.jpg', 'lucja-1.jpg', 'lucja-2.jpg', 'lucja-3.jpg']
-}, {
   key: 'eliza',
   name: 'Eliza',
   langs: 'PL, EN, RU, UA',
@@ -1052,7 +1041,7 @@ function Team({
     className: "duet-grid-4 duet-team-grid",
     style: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(5,minmax(0,1fr))',
+      gridTemplateColumns: 'repeat(' + MASSEUSES.length + ',minmax(0,1fr))',
       gap: 20,
       width: '100%'
     }
